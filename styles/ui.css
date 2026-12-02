@@ -1,0 +1,58 @@
+/* Phase 1 baseline title screen & button styles (expanded in Phase 2 & 18) */
+.screen-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+  background: rgba(14, 17, 22, 0.88);
+}
+
+.screen-overlay.is-hidden {
+  display: none;
+}
+
+.game-code {
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+  color: #f0a84b;
+}
+
+#game-title {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  letter-spacing: 0.08em;
+  color: #f5f7fa;
+}
+
+.game-subtitle {
+  max-width: 520px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #9fb0c4;
+}
+
+.btn-primary {
+  margin-top: 8px;
+  padding: 12px 28px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0e1116;
+  background-color: #f0a84b;
+  border: 2px solid #ffd18c;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: #ffb85c;
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
