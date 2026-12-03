@@ -52,3 +52,29 @@ export function returnToMenu() {
 export function getGameStatus() {
   return getCurrentState();
 }
+
+export function loseLife() {
+    if (gameData.lives > 0) {
+        gameData.lives--;
+    }
+
+    if (gameData.lives === 0) {
+        changeGameState("lost");
+    }
+
+    return gameData.lives;
+}
+export function addScore(points) {
+    gameData.score += points;
+}
+export function decreaseTime() {
+    if (gameData.timeRemaining > 0) {
+        gameData.timeRemaining--;
+    }
+
+    if (gameData.timeRemaining === 0) {
+        changeGameState("lost");
+    }
+
+    return gameData.timeRemaining;
+}
