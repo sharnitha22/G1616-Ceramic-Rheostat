@@ -1,36 +1,58 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>G1616: CERAMIC RHEOSTAT</title>
+
   <link rel="stylesheet" href="styles/main.css">
   <link rel="stylesheet" href="styles/ui.css">
 </head>
+
 <body>
   <main class="game-shell">
     <div class="viewport-frame">
-      <!-- Logical 480x270 (16:9) pixel-art canvas -->
+
       <canvas
         id="game-canvas"
         width="480"
         height="270"
-        aria-label="G1616: CERAMIC RHEOSTAT game canvas"
+        aria-label="G1616 Ceramic Rheostat game"
       >
-        Your browser does not support the HTML5 Canvas element.
+        Your browser does not support HTML5 Canvas.
       </canvas>
 
-      <!-- Basic Title Screen Overlay (Phase 1 Shell) -->
-      <section id="title-screen" class="screen-overlay" aria-labelledby="game-title">
+      <section
+        id="title-screen"
+        class="screen-overlay"
+        aria-labelledby="game-title"
+      >
         <p class="game-code">SECTOR G-1616 // THERMAL LAB</p>
+
         <h1 id="game-title">G1616: CERAMIC RHEOSTAT</h1>
+
         <p class="game-subtitle">
-          Regulate conveyor speed. Match opposite polarities. Build stable bridges.
+          Control resistance. Regulate conveyor speed.
+          Match opposite polarities. Build stable bridges.
         </p>
-        <button id="start-game-btn" type="button" class="btn-primary">
-          Start Game
-        </button>
+
+        <div class="menu-actions">
+          <button id="start-level-1" class="btn-primary" type="button">
+            Start Level 1
+          </button>
+
+          <button id="start-level-2" class="btn-secondary" type="button">
+            Start Level 2
+          </button>
+        </div>
+
+        <p class="menu-note">
+          Two levels | Logic | Easy
+        </p>
       </section>
+
     </div>
   </main>
 
