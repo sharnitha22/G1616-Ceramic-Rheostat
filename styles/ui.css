@@ -1,4 +1,6 @@
-/* Phase 1 baseline title screen & button styles (expanded in Phase 2 & 18) */
+
+/* Main menu interface */
+
 .screen-overlay {
   position: absolute;
   inset: 0;
@@ -7,9 +9,9 @@
   align-items: center;
   justify-content: center;
   gap: 14px;
-  padding: 24px;
+  padding: 20px;
   text-align: center;
-  background: rgba(14, 17, 22, 0.88);
+  background: rgba(14, 17, 22, 0.92);
 }
 
 .screen-overlay.is-hidden {
@@ -17,42 +19,78 @@
 }
 
 .game-code {
-  font-size: 0.85rem;
-  letter-spacing: 0.16em;
+  font-size: 12px;
+  letter-spacing: 2px;
   color: #f0a84b;
 }
 
 #game-title {
-  font-size: clamp(1.5rem, 4vw, 2.5rem);
-  letter-spacing: 0.08em;
+  font-size: clamp(18px, 4vw, 32px);
   color: #f5f7fa;
 }
 
 .game-subtitle {
   max-width: 520px;
-  font-size: 0.95rem;
+  font-size: 13px;
   line-height: 1.5;
   color: #9fb0c4;
 }
 
-.btn-primary {
-  margin-top: 8px;
-  padding: 12px 28px;
+.menu-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.btn-primary,
+.btn-secondary {
+  padding: 11px 20px;
   font-family: inherit;
-  font-size: 1rem;
+  font-size: 13px;
   font-weight: bold;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #0e1116;
-  background-color: #f0a84b;
-  border: 2px solid #ffd18c;
   cursor: pointer;
 }
 
-.btn-primary:hover {
-  background-color: #ffb85c;
+.btn-primary {
+  color: #0e1116;
+  background: #f0a84b;
+  border: 2px solid #ffd18c;
 }
 
-.btn-primary:active {
-  transform: translateY(1px);
+.btn-secondary {
+  color: #f5f7fa;
+  background: #263449;
+  border: 2px solid #64748b;
+}
+
+.btn-primary:hover,
+.btn-secondary:hover {
+  filter: brightness(1.2);
+}
+
+.menu-note {
+  font-size: 11px;
+  color: #9fb0c4;
+}
+
+button:focus-visible {
+  outline: 3px solid #56d364;
+  outline-offset: 3px;
+}
+
+@media (max-width: 500px) {
+  .game-code {
+    font-size: 9px;
+  }
+
+  .game-subtitle {
+    font-size: 10px;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    padding: 9px 12px;
+    font-size: 11px;
+  }
 }
