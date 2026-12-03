@@ -5,9 +5,19 @@
  */
 
 import { GAME_CONFIG } from "../config/gameConfig.js";
+import Player from "../entities/player.js";
+import Block from "../entities/block.js";
 
 let canvas;
 let context;
+
+const player = new Player(80, 300);
+
+const blocks = [
+  new Block(250, 300),
+  new Block(320, 300),
+  new Block(390, 300)
+];
 
 export function initializeCanvas(canvasElement) {
   canvas = canvasElement;
@@ -24,9 +34,10 @@ export function initializeCanvas(canvasElement) {
 
   canvas.width = GAME_CONFIG.canvas.width;
   canvas.height = GAME_CONFIG.canvas.height;
+
   context.imageSmoothingEnabled = false;
 
-  renderCanvas("CANVAS INITIALIZED");
+  renderCanvas("PLAYER AND BLOCKS READY");
 
   return context;
 }
@@ -39,7 +50,6 @@ export function renderCanvas(message = "READY") {
   context.fillStyle = GAME_CONFIG.display.backgroundColor;
   context.fillRect(0, 0, width, height);
 
-  // Calibration grid
   context.strokeStyle = GAME_CONFIG.display.gridColor;
   context.lineWidth = 1;
 
@@ -57,20 +67,19 @@ export function renderCanvas(message = "READY") {
     context.stroke();
   }
 
-  // Canvas border
   context.strokeStyle = GAME_CONFIG.display.borderColor;
   context.strokeRect(8.5, 8.5, width - 17, height - 17);
+
+  player.draw(context);
+
+  blocks.forEach(block => block.draw(context));
 
   context.textAlign = "center";
   context.fillStyle = "#f0a84b";
   context.font = "bold 14px Courier New";
-  context.fillText(
-    GAME_CONFIG.title,
-    width / 2,
-    height / 2 - 12
-  );
+  context.fillText(GAME_CONFIG.title, width / 2, 35);
 
   context.fillStyle = "#56d364";
   context.font = "12px Courier New";
-  context.fillText(message, width / 2, height / 2 + 14);
+  context.fillText(message, width / 2, height - 25);
 }
