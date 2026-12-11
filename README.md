@@ -1,53 +1,134 @@
 # G1616: CERAMIC RHEOSTAT
 
-A 2D pixel-art HTML5 Canvas puzzle-action game built with vanilla **HTML5**, **CSS3**, and modular **JavaScript**.
+## Project Overview
 
-## Concept & Core Mechanics
+G1616: Ceramic Rheostat is a 2D browser-based game developed using HTML5, CSS3, JavaScript, and HTML5 Canvas.
 
-Step into Sector **G1616**, an industrial ceramic electrical lab where unstable polarity blocks ride along powered conveyors:
+The game provides an interactive environment where players control a player object, avoid moving obstacles, manage lives, and achieve the required score to progress through two playable levels.
 
-- **Ceramic Rheostat Control**: Slide the ceramic rheostat wiper (with keyboard or mouse) to regulate conveyor speeds in real time.
-- **Polarity Blocks (`+` / `-`)**: Manage Positive (`+`) and Negative (`-`) ceramic charge blocks moving across the tracks.
-- **Opposite Polarity Matching & Stable Bridges**: Pair `+` and `-` blocks across circuit gaps to weld a **Stable Bridge**. Same-polarity collisions trigger a short circuit!
-- **2 Playable Levels**:
-  - **Level 1**: Master rheostat speed control, polarity matching, and stable bridge formation.
-  - **Level 2**: Navigate multi-lane conveyors while dodging **moving thermal crack lines** that threaten unstabilized blocks and bridges.
-- **Score, Timer & States**: Track your score, combo streaks, and countdown timer with Title, Level Clear, Win, Lose, and Restart screens.
+## Game Features
 
-## Folder Structure
+- 2D Canvas-based gameplay.
+- Main menu with two level selection options.
+- Player entity and moving block entities.
+- Collision detection between the player and obstacles.
+- Three starting lives.
+- Score management.
+- 120-second countdown timer.
+- Two levels with level-based difficulty settings.
+- Pause and resume functionality.
+- Level completion and game-over states.
+- Restart and replay functionality.
+- Modular JavaScript project structure.
+
+## Technologies Used
+
+- HTML5
+- CSS3
+- JavaScript (ES Modules)
+- HTML5 Canvas
+- Visual Studio Code
+- Git
+- GitHub
+
+## Project Structure
 
 ```text
 G1616-CERAMIC-RHEOSTAT/
-├── index.html          # Main HTML5 entry point & game canvas
-├── README.md           # Project overview and run instructions
-├── .gitignore          # Files ignored by Git
-├── styles/             # CSS layout & UI styles
-└── src/                # Modular ES6 JavaScript game source
-    ├── config/         # Game constants, colors, and tuning values
-    ├── core/           # Game state machine, loop, and input manager
-    ├── graphics/       # Pixel-art engine, sprite matrices, and particles
-    ├── entities/       # Rheostat, conveyors, blocks, bridges, thermal cracks
-    ├── systems/        # Polarity matching, collisions, score & timer
-    ├── levels/         # Level manager and Level 1 & Level 2 configs
-    └── ui/             # In-game HUD and game screens
+│
+├── index.html
+├── README.md
+├── .gitignore
+│
+├── documentation/
+│   └── phases/
+│       ├── Phase-01.md
+│       ├── Phase-02.md
+│       ├── ...
+│       └── Phase-20.md
+│
+├── styles/
+│   ├── main.css
+│   └── ui.css
+│
+└── src/
+    ├── main.js
+    │
+    ├── config/
+    │   ├── gameConfig.js
+    │   ├── gameSettings.js
+    │   └── configTest.js
+    │
+    ├── core/
+    │   ├── game.js
+    │   ├── gameState.js
+    │   └── stateManager.js
+    │
+    ├── entities/
+    │   ├── player.js
+    │   └── block.js
+    │
+    ├── graphics/
+    │   └── canvasRenderer.js
+    │
+    └── systems/
+        ├── inputManager.js
+        └── soundManager.js
 ```
 
-## How to Run Locally
+## How to Run the Game
 
-Because the project uses ES6 JavaScript modules (`type="module"`), run it through a local web server rather than double-clicking `index.html`:
+1. Open the project folder in Visual Studio Code.
+2. Open the VS Code terminal.
+3. Run the following command:
 
-1. **VS Code Live Server (Recommended for Beginners)**
-   - Open this folder in Visual Studio Code.
-   - Install the **Live Server** extension.
-   - Right-click `index.html` and select **Open with Live Server**.
-2. **PowerShell Built-in HTTP Test Server**
-   - Or use any lightweight static server (such as `npx serve` or `python -m http.server 8080`) and visit `http://localhost:8080`.
+```powershell
+python -m http.server 8000
+```
 
-## Controls (Planned)
+4. Open your browser.
+5. Visit:
 
-- **Mouse**: Drag the Ceramic Rheostat wiper, click lanes/blocks to route, click UI buttons.
-- **Keyboard**: `A`/`D` or `ArrowLeft`/`ArrowRight` to adjust the rheostat, `Space`/`Enter` to route/release blocks, `P`/`Esc` to pause, `R` to restart.
+```text
+http://localhost:8000
+```
 
-## Development Status
+6. The game main menu will appear.
 
-- **Phase 1**: Repository Setup & HTML5 Shell (In Progress)
+## Game Configuration
+
+| Setting | Value |
+|---|---|
+| Canvas Width | 480 pixels |
+| Canvas Height | 270 pixels |
+| Number of Levels | 2 |
+| Starting Lives | 3 |
+| Starting Score | 0 |
+| Time Limit | 120 seconds |
+
+## Development Documentation
+
+The development process is organized into 20 documented phases.
+
+All phase documents are available inside:
+
+`documentation/phases/`
+
+Each phase explains its objective, development activities, technologies, and outcome.
+
+## Version Control
+
+The project uses Git for version control and GitHub for remote repository management.
+
+**GitHub Repository:**  
+https://github.com/sharnitha22/G1616-Ceramic-Rheostat
+
+## Project Status
+
+**Status: Completed**
+
+The two-level 2D game has been implemented, and the project source code and 20-phase documentation are maintained in the GitHub repository.
+
+## Developed As
+
+A college 2D game development project titled **G1616: Ceramic Rheostat**.
